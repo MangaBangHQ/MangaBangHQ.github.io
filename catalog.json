@@ -1,0 +1,28 @@
+{
+  "manga": [
+    {
+      "id": "when-worlds-collide-echoes-of-another-world",
+      "title": "When Worlds Collide: Echoes of Another World",
+      "creator": "Leo",
+      "genre": [
+        "Fantasy",
+        "Action",
+        "Sci-Fi"
+      ],
+      "description": "A dark fantasy and sci-fi story about two worlds forced into collision, and the people changed by the event.",
+      "cover": "",
+      "chapters": []
+    },
+    {
+      "id": "friends-manga-showcase",
+      "title": "Friends’ manga showcase",
+      "creator": "Guest creators",
+      "genre": [
+        "Action"
+      ],
+      "description": "A space reserved for manga created by Leo’s friends. Individual series will appear here when their creators are ready to share them.",
+      "cover": "",
+      "chapters": []
+    }
+  ]
+}
