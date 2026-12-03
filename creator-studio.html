@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101014">
-<meta name="description" content="Submit original manga to Manga BANG! for review.">
-<title>Creator Studio — Manga BANG!</title>
+<meta name="description" content="Submit original manga or novels to MANGA BANG HQ for review.">
+<title>Creator Studio — MANGA BANG HQ</title>
 <style>
 :root{color-scheme:dark;--bg:#101014;--panel:#19191f;--ink:#f7f5f2;--muted:#aaa7b0;--hot:#ff4c36;--gold:#ffc85a;--line:#303039}
 *{box-sizing:border-box}
@@ -56,18 +56,19 @@ input[type=file]{padding:10px;background:#131318}
 </style>
 </head>
 <body>
-<header class="top"><nav class="nav"><a class="logo" href="./index.html">MANGA <b>BANG!</b></a><a class="back" href="./index.html">← Back to library</a></nav></header>
+<header class="top"><nav class="nav"><a class="logo" href="./index.html">MANGA <b>BANG HQ</b></a><a class="back" href="./index.html">← Back to library</a></nav></header>
 <main class="wrap">
 <section class="hero">
 <div class="eyebrow">For independent creators</div>
 <h1>YOUR STORY.<br><span>OUR STAGE.</span></h1>
-<p>Have an original manga you would like to share? Send its details and chapter pages to the Manga BANG! team for review. Every submission is checked before anything is published.</p>
+<p>Submit an original manga or novel to MANGA BANG HQ. Choose your format, add your story details and send it for review before publication.</p>
 <span class="pill">Creator submission portal</span>
 </section>
-<div class="notice"><strong>How review works</strong><br>1. Tell us about yourself and your manga. 2. Add a cover (optional) and your chapter pages. 3. The Manga BANG! team reviews it and contacts you using the email you provide. Your work will not be published automatically.</div>
-<div class="notice"><strong>Important:</strong> This submission page is being prepared. The secure upload and email system is not connected yet, so this form currently creates a local preview only. Your details and files are <u>not sent or uploaded</u> when you prepare the preview. You do not need to enter a password or GitHub token.</div>
+<div class="notice"><strong>How review works</strong><br>1. Choose Manga or Novel. 2. Tell us about yourself and your story. 3. Add manga page images or write your novel chapter. 4. The MANGA BANG HQ team reviews it. Your work will not be published automatically.</div>
+<div class="notice"><strong>Important:</strong> This form currently creates a local preview only. Your details and files are <u>not sent or uploaded</u>. Do not enter a password or GitHub token. Submissions still need a secure delivery system before creators can send them to the review team.</div>
 
 <form id="submissionForm">
+<section class="panel"><h2>Choose your format</h2><p class="sub">Select what you want to publish. The form will adjust to your choice.</p><div class="field"><label for="storyType">I want to submit *</label><select id="storyType" required><option value="manga">Manga / Webcomic</option><option value="novel">Novel</option></select></div></section>
 <section class="panel">
 <h2>1. Creator information</h2><p class="sub">How should we identify and contact you?</p>
 <div class="grid2">
@@ -78,9 +79,9 @@ input[type=file]{padding:10px;background:#131318}
 </section>
 
 <section class="panel">
-<h2>2. Manga details</h2><p class="sub">Give readers and reviewers a feel for your story.</p>
+<h2>2. Story details</h2><p class="sub">Give readers and reviewers a feel for your story.</p>
 <div class="grid2">
-<div class="field"><label for="mangaTitle">Manga title *</label><input id="mangaTitle" name="mangaTitle" maxlength="100" placeholder="Your manga's title" required></div>
+<div class="field"><label for="mangaTitle" id="titleLabel">Manga title *</label><input id="mangaTitle" name="mangaTitle" maxlength="100" placeholder="Your manga's title" required></div>
 <div class="field"><label for="genre">Main genre *</label><select id="genre" name="genre" required><option value="">Choose a genre</option><option>Action</option><option>Adventure</option><option>Comedy</option><option>Drama</option><option>Fantasy</option><option>Horror</option><option>Mystery</option><option>Romance</option><option>Sci-Fi</option><option>Slice of Life</option><option>Sports</option><option>Supernatural</option><option>Other</option></select></div>
 </div>
 <div class="field"><label for="synopsis">Story description / synopsis *</label><textarea id="synopsis" name="synopsis" maxlength="1200" placeholder="What is the story about? Introduce the world, main character and central conflict…" required></textarea><span class="help">Up to 1,200 characters.</span></div>
@@ -90,7 +91,7 @@ input[type=file]{padding:10px;background:#131318}
 </div>
 </section>
 
-<section class="panel">
+<section class="panel" id="artworkPanel">
 <h2>3. Artwork files</h2><p class="sub">Choose image files from your device. They will only be previewed in this browser for now.</p>
 <div class="field"><label for="coverFile">Manga cover (optional)</label><input id="coverFile" type="file" accept="image/jpeg,image/png,image/webp"><span class="help">JPG, PNG or WebP. Maximum 7 MB.</span></div>
 <div class="field">
@@ -100,9 +101,10 @@ input[type=file]{padding:10px;background:#131318}
 <div id="pagePreviews" class="previews" aria-live="polite"></div>
 <div class="status" id="fileStatus" aria-live="polite"></div>
 </section>
+<section class="panel hidden" id="novelPanel"><h2>3. Novel chapter</h2><p class="sub">Write or paste the text for this chapter. Use a blank line between paragraphs.</p><div class="field"><label for="novelContent">Chapter text *</label><textarea id="novelContent" maxlength="50000" placeholder="Write your chapter here…"></textarea><span class="help">Up to 50,000 characters for this preview.</span></div></section>
 
 <section class="panel">
-<h2>4. Permission and review</h2><p class="sub">A few important confirmations before a manga can be considered.</p>
+<h2>4. Permission and review</h2><p class="sub">A few important confirmations before your story can be considered.</p>
 <label class="checkrow"><input id="rights" type="checkbox" required><span>I created this manga or have permission from the rights holder to submit it for review. *</span></label>
 <label class="checkrow"><input id="contactConsent" type="checkbox" required><span>I understand that the review team will use my email address to contact me about this submission. *</span></label>
 <div class="actions"><button class="btn primary" id="prepareBtn" type="submit">Prepare submission preview</button><button class="btn" id="resetBtn" type="reset">Clear form</button></div>
@@ -115,11 +117,13 @@ input[type=file]{padding:10px;background:#131318}
 </div>
 </section>
 </form>
-<footer class="footer"><strong>MANGA <span class="accent">BANG!</span></strong><p>Independent manga. Original voices. Big energy.</p><span>© Manga BANG! • Only submit work you own or have permission to share.</span></footer>
+<footer class="footer"><strong>MANGA <span class="accent">BANG!</span></strong><p>Independent manga. Original voices. Big energy.</p><span>© MANGA BANG HQ • Only submit work you own or have permission to share.</span></footer>
 </main>
 <script>
 const $=id=>document.getElementById(id);
 const MAX_FILE=7*1024*1024,MAX_PAGES=40,ALLOWED=['image/jpeg','image/png','image/webp'];
+function updateFormat(){const novel=$('storyType').value==='novel';$('artworkPanel').classList.toggle('hidden',novel);$('novelPanel').classList.toggle('hidden',!novel);$('titleLabel').textContent=(novel?'Novel':'Manga')+' title *';$('synopsis').placeholder=novel?'What is the novel about? Introduce the world, main character and central conflict…':'What is the manga about? Introduce the world, main character and central conflict…';$('pageFiles').required=!novel;$('novelContent').required=novel;}
+$('storyType').addEventListener('change',updateFormat);updateFormat();
 let sortedPages=[],previewUrls=[];
 function revokePreviews(){previewUrls.forEach(url=>URL.revokeObjectURL(url));previewUrls=[]}
 function fileError(file){if(!ALLOWED.includes(file.type))return file.name+' is not a JPG, PNG or WebP image.';if(file.size>MAX_FILE)return file.name+' is larger than 7 MB.';return ''}
@@ -136,9 +140,9 @@ $('coverFile').addEventListener('change',()=>{const file=$('coverFile').files[0]
 $('submissionForm').addEventListener('submit',event=>{
 event.preventDefault();$('mainStatus').textContent='';$('submissionPreview').classList.remove('show');
 if(!$('submissionForm').reportValidity())return;
-if(!sortedPages.length){$('mainStatus').textContent='Please select at least one chapter page.';return}
-if(sortedPages.length>MAX_PAGES){$('mainStatus').textContent='Please select no more than '+MAX_PAGES+' chapter pages.';return}
-const badPage=sortedPages.map(fileError).find(Boolean);if(badPage){$('mainStatus').textContent=badPage;return}
+const isNovel=$('storyType').value==='novel';if(!isNovel&&!sortedPages.length){$('mainStatus').textContent='Please select at least one chapter page.';return}if(isNovel&&!$('novelContent').value.trim()){$('mainStatus').textContent='Please add the novel chapter text.';return}
+if(!isNovel&&sortedPages.length>MAX_PAGES){$('mainStatus').textContent='Please select no more than '+MAX_PAGES+' chapter pages.';return}
+const badPage=isNovel?'':sortedPages.map(fileError).find(Boolean);if(badPage){$('mainStatus').textContent=badPage;return}
 const cover=$('coverFile').files[0];if(cover){const problem=fileError(cover);if(problem){$('mainStatus').textContent=problem;return}}
 const values={
 creator:$('creatorName').value.trim(),
@@ -155,14 +159,14 @@ const heading=document.createElement('h3');heading.textContent=values.title;$('s
 const details=document.createElement('p');details.textContent='By '+values.creator+' • '+values.genre+' • Chapter '+values.chapter+(values.chapterTitle?' — '+values.chapterTitle:'');$('summaryText').append(details);
 const email=document.createElement('p');email.textContent='Contact: '+values.email;$('summaryText').append(email);
 const synopsis=document.createElement('p');synopsis.textContent=values.synopsis;$('summaryText').append(synopsis);
-const files=document.createElement('p');files.textContent=sortedPages.length+' chapter page image(s)'+(cover?' • Cover: '+cover.name:' • No cover selected');$('summaryText').append(files);
-if(values.link){const link=document.createElement('p');link.textContent='Portfolio: '+values.link;$('summaryText').append(link)}
+const files=document.createElement('p');files.textContent=isNovel?$('novelContent').value.trim().length+' characters of novel text'+(cover?' • Cover: '+cover.name:' • No cover selected'):sortedPages.length+' chapter page image(s)'+(cover?' • Cover: '+cover.name:' • No cover selected');$('summaryText').append(files);
+if(values.link){const link=document.createElement('p');link.textContent='Portfolio: '+values.link;$('summaryText').append(link)}if(isNovel){const excerpt=document.createElement('p');const novelText=$('novelContent').value.trim();excerpt.textContent=novelText.slice(0,600)+(novelText.length>600?'…':'');$('summaryText').append(excerpt)}
 $('coverPreview').replaceChildren();if(cover){const image=document.createElement('img');const url=URL.createObjectURL(cover);previewUrls.push(url);image.src=url;image.alt='Selected manga cover';$('coverPreview').append(image)}else{$('coverPreview').textContent='No cover selected'}
 $('submissionPreview').classList.add('show');
 $('mainStatus').textContent='Preview prepared. Your details and files have not been sent or uploaded.';
 $('submissionPreview').scrollIntoView({behavior:'smooth',block:'nearest'});
 });
-$('resetBtn').addEventListener('click',()=>{revokePreviews();sortedPages=[];$('pagePreviews').innerHTML='';$('fileStatus').textContent='';$('mainStatus').textContent='';$('submissionPreview').classList.remove('show');$('coverPreview').replaceChildren();});
+$('resetBtn').addEventListener('click',()=>{revokePreviews();sortedPages=[];$('pagePreviews').innerHTML='';$('novelContent').value='';$('fileStatus').textContent='';$('mainStatus').textContent='';$('submissionPreview').classList.remove('show');$('coverPreview').replaceChildren();});
 </script>
 </body>
 </html>
